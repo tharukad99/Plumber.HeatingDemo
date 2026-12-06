@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aquaflame — Premium Plumbing & Heating</title>
+  <meta name="description" content="Aquaflame — premium plumbing, boiler and heating specialists. 24/7 emergency call-outs, Gas Safe engineers, fixed pricing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ff8a3d'/><stop offset='1' stop-color='%2338bdf8'/></linearGradient></defs><path d='M32 4C22 18 12 28 12 40a20 20 0 0 0 40 0C52 28 42 18 32 4z' fill='url(%23g)'/></svg>" />
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__drop">
+      <svg viewBox="0 0 100 130" aria-hidden="true">
+        <defs>
+          <clipPath id="dropClip"><path d="M50 4C34 30 10 52 10 80a40 40 0 0 0 80 0C90 52 66 30 50 4z"/></clipPath>
+          <linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#38bdf8"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 4C34 30 10 52 10 80a40 40 0 0 0 80 0C90 52 66 30 50 4z" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+        <g clip-path="url(#dropClip)">
+          <path class="preloader__wave" d="M-100 130 Q-75 120 -50 130 T0 130 T50 130 T100 130 T150 130 T200 130 V140 H-100Z" fill="url(#fillGrad)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="preloader__count"><span id="loadCount">0</span>%</div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a href="#top" class="logo" aria-label="Aquaflame home">
+      <span class="logo__mark">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M32 4C22 18 12 28 12 40a20 20 0 0 0 40 0C52 28 42 18 32 4z" fill="url(#lg)"/><path d="M32 26c-4 6-8 9-8 15a8 8 0 0 0 16 0c0-6-4-9-8-15z" fill="#0a0f1c" opacity=".55"/></svg>
+      </span>
+      <span class="logo__text">Aqua<em>flame</em></span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#why">Why us</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav__cta">
+      <a href="tel:+440000000000" class="nav__phone"><span class="pulse-dot"></span> 24/7 · 0800 123 4567</a>
+      <a href="#contact" class="btn btn--primary magnetic"><span>Book now</span></a>
+      <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <canvas id="heroCanvas" class="hero__canvas"></canvas>
+      <div class="hero__glow hero__glow--warm"></div>
+      <div class="hero__glow hero__glow--cool"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <div class="eyebrow reveal"><span class="pulse-dot"></span> Engineers available now in your area</div>
+          <h1 class="hero__title split">
+            Warmth &amp; water,<br/><em>engineered</em> to perfection.
+          </h1>
+          <p class="hero__sub reveal" data-delay="0.5">
+            Gas Safe certified heating engineers and master plumbers. Boilers, heat pumps, bathrooms and
+            emergency repairs — done right first time, with a 5‑year workmanship guarantee.
+          </p>
+          <div class="hero__actions reveal" data-delay="0.65">
+            <a href="#contact" class="btn btn--primary btn--lg magnetic"><span>Get a free quote</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#services" class="btn btn--ghost btn--lg magnetic"><span>Explore services</span></a>
+          </div>
+          <div class="hero__trust reveal" data-delay="0.8">
+            <div class="avatars">
+              <span style="--h:20">JM</span><span style="--h:200">SK</span><span style="--h:340">AR</span><span style="--h:150">+</span>
+            </div>
+            <div>
+              <div class="stars">★★★★★ <b>4.9</b></div>
+              <small>from 2,400+ verified reviews</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thermostat card -->
+        <div class="hero__visual reveal" data-delay="0.4">
+          <div class="thermo tilt" id="thermo">
+            <div class="thermo__head">
+              <span>Living room</span>
+              <span class="thermo__status" id="thermoStatus">Heating</span>
+            </div>
+            <div class="thermo__dial">
+              <svg viewBox="0 0 220 220" aria-hidden="true">
+                <defs>
+                  <linearGradient id="dialGrad" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stop-color="#38bdf8"/>
+                    <stop offset=".55" stop-color="#a78bfa"/>
+                    <stop offset="1" stop-color="#ff8a3d"/>
+                  </linearGradient>
+                </defs>
+                <g class="ticks" id="ticks"></g>
+                <circle cx="110" cy="110" r="88" class="dial__track"/>
+                <circle cx="110" cy="110" r="88" class="dial__bar" id="dialBar"/>
+              </svg>
+              <div class="thermo__readout">
+                <div class="thermo__temp"><span id="tempVal">21</span><sup>°C</sup></div>
+                <div class="thermo__label">Target</div>
+              </div>
+            </div>
+            <input type="range" min="12" max="30" value="21" step="0.5" id="tempRange" class="thermo__range" aria-label="Target temperature" />
+            <div class="thermo__stats">
+              <div><small>Boiler</small><b id="boilerEff">94%</b></div>
+              <div><small>Pressure</small><b>1.4 bar</b></div>
+              <div><small>Saving</small><b class="ok" id="saving">£312/yr</b></div>
+            </div>
+          </div>
+          <div class="float-chip float-chip--a"><span class="chip-ico">🛡️</span> Gas Safe Registered</div>
+          <div class="float-chip float-chip--b"><span class="chip-ico">⚡</span> 60‑min emergency response</div>
+        </div>
+      </div>
+
+      <a href="#marquee" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee" id="marquee" aria-label="Our specialities">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>Boiler Installation</span><i>✦</i><span>Heat Pumps</span><i>✦</i><span>Leak Detection</span><i>✦</i><span>Underfloor Heating</span><i>✦</i><span>Bathroom Fitting</span><i>✦</i><span>Power Flushing</span><i>✦</i><span>Emergency Repairs</span><i>✦</i>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span>Boiler Installation</span><i>✦</i><span>Heat Pumps</span><i>✦</i><span>Leak Detection</span><i>✦</i><span>Underfloor Heating</span><i>✦</i><span>Bathroom Fitting</span><i>✦</i><span>Power Flushing</span><i>✦</i><span>Emergency Repairs</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats container">
+      <div class="stat reveal"><div class="stat__num"><span class="count" data-to="18">0</span>+</div><p>Years of craftsmanship</p></div>
+      <div class="stat reveal" data-delay="0.1"><div class="stat__num"><span class="count" data-to="12500">0</span>+</div><p>Jobs completed</p></div>
+      <div class="stat reveal" data-delay="0.2"><div class="stat__num"><span class="count" data-to="60">0</span><small>min</small></div><p>Avg. emergency arrival</p></div>
+      <div class="stat reveal" data-delay="0.3"><div class="stat__num"><span class="count" data-to="98">0</span>%</div><p>Fixed first visit</p></div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section__head">
+          <div class="eyebrow reveal">What we do</div>
+          <h2 class="section__title split">Every pipe, every radiator,<br/><em>every degree</em> covered.</h2>
+        </div>
+
+        <div class="services__grid">
+          <article class="card spot reveal">
+            <div class="card__icon card__icon--warm">
+              <svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="36" rx="4"/><circle cx="24" cy="20" r="6"/><path d="M16 34h16M18 38h12"/></svg>
+            </div>
+            <h3>Boiler Installation</h3>
+            <p>A‑rated combi, system &amp; regular boilers from leading brands — fitted in a day with up to 12‑year warranty.</p>
+            <div class="card__foot"><span>From £1,895</span><span class="arrow">→</span></div>
+          </article>
+
+          <article class="card spot reveal" data-delay="0.08">
+            <div class="card__icon card__icon--cool">
+              <svg viewBox="0 0 48 48"><path d="M24 6c-6 9-12 15-12 22a12 12 0 0 0 24 0c0-7-6-13-12-22z"/><path d="M19 30a5 5 0 0 0 5 5"/></svg>
+            </div>
+            <h3>Emergency Plumbing</h3>
+            <p>Burst pipes, leaks and floods handled 24/7/365. Average arrival in under 60 minutes, no call‑out fee.</p>
+            <div class="card__foot"><span>24/7 response</span><span class="arrow">→</span></div>
+          </article>
+
+          <article class="card spot reveal" data-delay="0.16">
+            <div class="card__icon card__icon--warm">
+              <svg viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="24" rx="3"/><path d="M14 12v24M22 12v24M30 12v24M38 12v24"/><path d="M10 40h4M34 40h4"/></svg>
+            </div>
+            <h3>Central Heating</h3>
+            <p>Radiators, smart thermostats, zoning and power flushing for a warmer home and lower bills.</p>
+            <div class="card__foot"><span>From £120</span><span class="arrow">→</span></div>
+          </article>
+
+          <article class="card spot reveal">
+            <div class="card__icon card__icon--cool">
+              <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M24 8v32M8 24h32M13 13l22 22M35 13L13 35"/></svg>
+            </div>
+            <h3>Heat Pumps</h3>
+            <p>MCS‑certified air‑source heat pump installs — eligible for the £7,500 Boiler Upgrade Scheme grant.</p>
+            <div class="card__foot"><span>Grant eligible</span><span class="arrow">→</span></div>
+          </article>
+
+          <article class="card spot reveal" data-delay="0.08">
+            <div class="card__icon card__icon--warm">
+              <svg viewBox="0 0 48 48"><path d="M8 26h32v6a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z"/><path d="M12 26V12a5 5 0 0 1 10 0"/><path d="M14 40l-2 4M34 40l2 4"/></svg>
+            </div>
+            <h3>Bathrooms &amp; Wet Rooms</h3>
+            <p>Design‑led bathroom renovations, from concept and tiling to the final polished tap.</p>
+            <div class="card__foot"><span>Free design consult</span><span class="arrow">→</span></div>
+          </article>
+
+          <article class="card spot reveal" data-delay="0.16">
+            <div class="card__icon card__icon--cool">
+              <svg viewBox="0 0 48 48"><path d="M6 30h12v-8h12v-8h12"/><circle cx="36" cy="34" r="6"/><path d="M40 38l4 4"/></svg>
+            </div>
+            <h3>Leak Detection</h3>
+            <p>Thermal imaging &amp; acoustic tracing find hidden leaks without ripping up floors or walls.</p>
+            <div class="card__foot"><span>Non‑invasive</span><span class="arrow">→</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process section" id="process">
+      <div class="container process__wrap">
+        <div class="process__sticky">
+          <div class="eyebrow reveal">How it works</div>
+          <h2 class="section__title split">From call to <em>cosy</em><br/>in four steps.</h2>
+          <p class="muted reveal">Transparent, fixed pricing and a dedicated engineer who keeps you updated at every stage.</p>
+          <div class="process__meter"><div class="process__meter-fill" id="processFill"></div></div>
+        </div>
+        <ol class="process__steps" id="processSteps">
+          <li class="step">
+            <span class="step__num">01</span>
+            <div><h3>Tell us what's wrong</h3><p>Call, chat or book online in 60 seconds. Send a photo and we'll diagnose the likely fix upfront.</p></div>
+          </li>
+          <li class="step">
+            <span class="step__num">02</span>
+            <div><h3>Get a fixed quote</h3><p>No hourly surprises. You approve a clear, itemised price before any work starts.</p></div>
+          </li>
+          <li class="step">
+            <span class="step__num">03</span>
+            <div><h3>We arrive &amp; fix it</h3><p>Track your engineer live. Fully stocked vans mean 98% of jobs are fixed on the first visit.</p></div>
+          </li>
+          <li class="step">
+            <span class="step__num">04</span>
+            <div><h3>Guaranteed for years</h3><p>Every job is backed by our 5‑year workmanship guarantee and a spotless clean‑up.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- WHY US with pipe drawing -->
+    <section class="why section" id="why">
+      <div class="container why__grid">
+        <div class="why__visual reveal">
+          <svg viewBox="0 0 480 480" class="pipes" id="pipes" aria-hidden="true">
+            <defs>
+              <linearGradient id="pipeGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#ff8a3d"/>
+              </linearGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path class="pipe pipe--bg" d="M40 80 H200 Q240 80 240 120 V200 Q240 240 280 240 H440"/>
+            <path class="pipe pipe--bg" d="M40 400 H140 Q180 400 180 360 V300 Q180 260 220 260 H300 Q340 260 340 300 V440"/>
+            <path class="pipe pipe--bg" d="M440 60 V140 Q440 170 410 170 H330"/>
+            <path class="pipe pipe--flow" d="M40 80 H200 Q240 80 240 120 V200 Q240 240 280 240 H440"/>
+            <path class="pipe pipe--flow" d="M40 400 H140 Q180 400 180 360 V300 Q180 260 220 260 H300 Q340 260 340 300 V440"/>
+            <path class="pipe pipe--flow" d="M440 60 V140 Q440 170 410 170 H330"/>
+            <g class="joint"><circle cx="240" cy="160" r="12"/></g>
+            <g class="joint"><circle cx="180" cy="330" r="12"/></g>
+            <g class="joint"><circle cx="340" cy="380" r="12"/></g>
+            <g class="valve" transform="translate(120 80)"><rect x="-16" y="-22" width="32" height="44" rx="8"/><path d="M-22 -30 H22" /></g>
+            <g class="valve" transform="translate(260 260)"><rect x="-16" y="-22" width="32" height="44" rx="8"/><path d="M-22 -30 H22" /></g>
+          </svg>
+          <div class="why__badge">
+            <b><span class="count" data-to="5">0</span>yr</b>
+            <small>Workmanship<br/>guarantee</small>
+          </div>
+        </div>
+        <div class="why__content">
+          <div class="eyebrow reveal">Why Aquaflame</div>
+          <h2 class="section__title split">Craftsmanship you can <em>feel</em>.</h2>
+          <ul class="why__list">
+            <li class="reveal"><span class="tick">✓</span><div><h4>Fixed, honest pricing</h4><p>The price we quote is the price you pay. No hidden extras, ever.</p></div></li>
+            <li class="reveal" data-delay="0.1"><span class="tick">✓</span><div><h4>Certified &amp; insured experts</h4><p>Gas Safe, OFTEC &amp; MCS accredited, with £5m public liability cover.</p></div></li>
+            <li class="reveal" data-delay="0.2"><span class="tick">✓</span><div><h4>Spotless, respectful visits</h4><p>Shoe covers, dust sheets and a full tidy‑up before we leave.</p></div></li>
+            <li class="reveal" data-delay="0.3"><span class="tick">✓</span><div><h4>0% finance available</h4><p>Spread the cost of a new boiler over up to 10 years.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="reviews section" id="reviews">
+      <div class="container section__head section__head--center">
+        <div class="eyebrow reveal">Loved locally</div>
+        <h2 class="section__title split">Don't take our <em>word</em> for it.</h2>
+      </div>
+      <div class="reviews__rail">
+        <div class="reviews__track" id="reviewsTrack">
+          <figure class="review"><div class="stars">★★★★★</div><blockquote>"Boiler died on Christmas Eve. Engineer arrived in 40 minutes and had us warm again within the hour. Absolute heroes."</blockquote><figcaption><span class="av" style="--h:20">HC</span><div><b>Hannah C.</b><small>Combi repair · Bristol</small></div></figcaption></figure>
+          <figure class="review"><div class="stars">★★★★★</div><blockquote>"The heat pump install was seamless. They handled the grant paperwork and our bills have dropped by a third."</blockquote><figcaption><span class="av" style="--h:200">DP</span><div><b>David P.</b><small>Heat pump · Bath</small></div></figcaption></figure>
+          <figure class="review"><div class="stars">★★★★★</div><blockquote>"Gorgeous new bathroom, finished a day early and the team left the house cleaner than they found it."</blockquote><figcaption><span class="av" style="--h:320">LM</span><div><b>Leila M.</b><small>Bathroom · Cardiff</small></div></figcaption></figure>
+          <figure class="review"><div class="stars">★★★★★</div><blockquote>"Found a hidden leak under our kitchen floor with a thermal camera — no tiles lifted. Brilliant service."</blockquote><figcaption><span class="av" style="--h:140">RT</span><div><b>Raj T.</b><small>Leak detection · Swindon</small></div></figcaption></figure>
+          <figure class="review"><div class="stars">★★★★★</div><blockquote>"Clear quote, turned up exactly on time, and explained everything. Finally a plumber I trust."</blockquote><figcaption><span class="av" style="--h:45">SO</span><div><b>Sophie O.</b><small>Radiators · Bath</small></div></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing section" id="pricing">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <div class="eyebrow reveal">Care plans</div>
+          <h2 class="section__title split">Peace of mind, <em>all year round</em>.</h2>
+          <div class="toggle reveal" role="group" aria-label="Billing period">
+            <button class="toggle__btn is-active" data-period="monthly">Monthly</button>
+            <button class="toggle__btn" data-period="yearly">Yearly <span class="save">−20%</span></button>
+            <span class="toggle__pill"></span>
+          </div>
+        </div>
+        <div class="pricing__grid">
+          <div class="plan spot reveal">
+            <h3>Essential</h3>
+            <p class="muted">Annual boiler service &amp; safety check</p>
+            <div class="plan__price">£<span class="price" data-m="12" data-y="9.6">12</span><small>/mo</small></div>
+            <ul><li>Annual boiler service</li><li>Gas safety certificate</li><li>Priority booking</li><li>10% off repairs</li></ul>
+            <a href="#contact" class="btn btn--ghost btn--block"><span>Choose Essential</span></a>
+          </div>
+          <div class="plan plan--featured spot reveal" data-delay="0.1">
+            <div class="plan__tag">Most popular</div>
+            <h3>Complete</h3>
+            <p class="muted">Boiler + full central heating cover</p>
+            <div class="plan__price">£<span class="price" data-m="22" data-y="17.6">22</span><small>/mo</small></div>
+            <ul><li>Everything in Essential</li><li>Unlimited heating repairs</li><li>Parts &amp; labour included</li><li>24/7 emergency helpline</li><li>Free power flush</li></ul>
+            <a href="#contact" class="btn btn--primary btn--block magnetic"><span>Choose Complete</span></a>
+          </div>
+          <div class="plan spot reveal" data-delay="0.2">
+            <h3>Total Home</h3>
+            <p class="muted">Heating, plumbing &amp; drainage</p>
+            <div class="plan__price">£<span class="price" data-m="34" data-y="27.2">34</span><small>/mo</small></div>
+            <ul><li>Everything in Complete</li><li>Plumbing &amp; drainage cover</li><li>Taps, toilets &amp; showers</li><li>Same‑day guarantee</li></ul>
+            <a href="#contact" class="btn btn--ghost btn--block"><span>Choose Total Home</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq section" id="faq">
+      <div class="container faq__grid">
+        <div>
+          <div class="eyebrow reveal">FAQ</div>
+          <h2 class="section__title split">Questions, <em>answered</em>.</h2>
+          <p class="muted reveal">Can't find what you need? Our team replies in minutes, day or night.</p>
+        </div>
+        <div class="accordion">
+          <details class="acc reveal" open><summary>Do you charge a call‑out fee?<span class="acc__icon"></span></summary><div class="acc__body"><p>Never. You only pay the fixed price you approve before work begins — including evenings, weekends and bank holidays.</p></div></details>
+          <details class="acc reveal"><summary>How quickly can you get to me in an emergency?<span class="acc__icon"></span></summary><div class="acc__body"><p>Our average emergency arrival time is under 60 minutes across our service area, 24 hours a day, 365 days a year.</p></div></details>
+          <details class="acc reveal"><summary>Are your engineers Gas Safe registered?<span class="acc__icon"></span></summary><div class="acc__body"><p>Yes — every heating engineer is Gas Safe registered, DBS checked and fully insured. Ask to see their ID card on arrival.</p></div></details>
+          <details class="acc reveal"><summary>Can I get finance on a new boiler?<span class="acc__icon"></span></summary><div class="acc__body"><p>Absolutely. We offer 0% APR over 2 years or low‑rate plans up to 10 years, subject to status.</p></div></details>
+          <details class="acc reveal"><summary>What areas do you cover?<span class="acc__icon"></span></summary><div class="acc__body"><p>We cover Bristol, Bath, Cardiff, Swindon and the surrounding 40‑mile radius. Enter your postcode when booking to confirm.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMERGENCY CTA -->
+    <section class="cta container reveal">
+      <div class="cta__inner">
+        <div class="cta__ripple"><span></span><span></span><span></span></div>
+        <div>
+          <h2>Burst pipe? Boiler down?<br/><em>We're on our way.</em></h2>
+          <p>Real engineers answer — no call centres, no waiting.</p>
+        </div>
+        <a href="tel:+440000000000" class="btn btn--light btn--lg magnetic"><span>Call 0800 123 4567</span></a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact section" id="contact">
+      <div class="container contact__grid">
+        <div class="contact__info">
+          <div class="eyebrow reveal">Book a visit</div>
+          <h2 class="section__title split">Let's get you <em>sorted</em>.</h2>
+          <p class="muted reveal">Fill in the form and we'll confirm a slot within 15 minutes.</p>
+          <div class="contact__items">
+            <div class="reveal"><span class="ci">☎</span><div><small>Phone · 24/7</small><b>0800 123 4567</b></div></div>
+            <div class="reveal" data-delay="0.1"><span class="ci">✉</span><div><small>Email</small><b>hello@aquaflame.demo</b></div></div>
+            <div class="reveal" data-delay="0.2"><span class="ci">⌖</span><div><small>Head office</small><b>12 Harbour Way, Bristol</b></div></div>
+          </div>
+        </div>
+        <form class="form spot reveal" id="bookForm" novalidate>
+          <div class="form__row">
+            <label class="field"><input type="text" required placeholder=" " name="name"/><span>Full name</span></label>
+            <label class="field"><input type="tel" required placeholder=" " name="phone"/><span>Phone</span></label>
+          </div>
+          <label class="field"><input type="text" placeholder=" " name="postcode"/><span>Postcode</span></label>
+          <div class="chips" role="group" aria-label="Service needed">
+            <label><input type="radio" name="svc" checked/><span>Boiler</span></label>
+            <label><input type="radio" name="svc"/><span>Heating</span></label>
+            <label><input type="radio" name="svc"/><span>Plumbing</span></label>
+            <label><input type="radio" name="svc"/><span>Emergency</span></label>
+          </div>
+          <label class="field"><textarea rows="4" placeholder=" " name="msg"></textarea><span>Tell us about the job</span></label>
+          <button type="submit" class="btn btn--primary btn--lg btn--block magnetic"><span>Request my visit</span></button>
+          <p class="form__note">Demo form — no data is sent.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="#top" class="logo"><span class="logo__mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C22 18 12 28 12 40a20 20 0 0 0 40 0C52 28 42 18 32 4z" fill="url(#lg)"/></svg></span><span class="logo__text">Aqua<em>flame</em></span></a>
+        <p class="muted">Premium plumbing &amp; heating since 2008.</p>
+      </div>
+      <div><h5>Services</h5><a href="#services">Boilers</a><a href="#services">Heat pumps</a><a href="#services">Bathrooms</a><a href="#services">Emergency</a></div>
+      <div><h5>Company</h5><a href="#why">About</a><a href="#reviews">Reviews</a><a href="#pricing">Care plans</a><a href="#contact">Contact</a></div>
+      <div><h5>Accredited</h5><span class="badge">Gas Safe</span><span class="badge">MCS</span><span class="badge">OFTEC</span><span class="badge">Which? Trusted</span></div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 Aquaflame Plumbing &amp; Heating — demo website.</span>
+      <span>Crafted with care.</span>
+    </div>
+    <div class="footer__mega" aria-hidden="true">Aquaflame</div>
+  </footer>
+
+  <div class="toast" id="toast">✓ Thanks! This is a demo — no request was sent.</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
